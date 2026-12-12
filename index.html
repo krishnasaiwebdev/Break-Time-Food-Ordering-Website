@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Time</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+   <header>
+    <div class="navbar">
+        <div class="logo">
+      <h1>☕️ Break Time</h1>
+      </div>
+      <div class="searchbox">
+      <input type="text" id="searchInput" placeholder="Enter your search">
+      <button onclick="searchFood()">🔍Search</button>
+      </div>
+      <a href="cart.html" class="cart" style="color: white;">
+     
+        🛒 MY Cart(<span id="cartCount">0</span>)
+    </a>
+    <nav>
+       <a href="#">Home🏠</a>
+       <a href="#">Our Menu</a>
+       <a href="#">Offers</a>
+       <a href="#">About</a>
+       <a href="#">Contact</a>
+    </nav>
+    </div>
+   </header>
+
+   <section class="hero">
+    <h2 style="color: black;">Take a Break, Enjoy Every Bite!</h2>
+    <p  style="color: black;">Fresh Coffee. Delicious Snacks. Fast Service</p>
+    <button>Order Now</button>
+   </section>
+    <h2 id="menu">Our Menu</h2>
+    
+   <section id="container">
+   
+    <div class="card">
+       <h3>COFFEE</h3>
+        <img src="coffee.jpeg">
+        <p>Price:&#8377;100</p> 
+  
+            <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>
+        
+        <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>ESPRESSO</h3>
+        <img src="esp.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>
+        
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>EGG PUFF</h3>
+        <img src="eggpuff.jpeg">
+         <p>Price:&#8377;40</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PANEER PUFF</h3>
+        <img src="paneer puff.jpeg">
+         <p>Price:&#8377;40</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHICKEN</h3>
+        <img src="chicken puff.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>VEG ROLL</h3>
+        <img src="veg roll.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity"  style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>BURGER</h3>
+        <img src="burger.jpeg">
+         <p>Price:&#8377;180</p>
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PIZZA</h3>
+        <img src="PIZZA.jpeg">
+        <p>Price:&#8377;190</p>
+        <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+         <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>FRENCH FRIES</h3>
+        <img src="french.jpg">
+         <p>Price:&#8377;90</p>
+         <div class="quantity"style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MOMOS</h3>
+        <img src="momos.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>POPCORN</h3>
+        <img src="popcorn.jpeg">
+         <p>Price:&#8377;90</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>BIRYANI</h3>
+        <img src="biryani.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MAGGIE</h3>
+        <img src="maggie.avif">
+         <p>Price:&#8377;90</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MEALS</h3>
+        <img src="meals.webp">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+          
+    </div>
+    <div class="card">
+        <h3>PANI PURI</h3>
+        <img src="gupchup.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>ICE-CREAM</Ice-cream></h3>
+        <img src="icecream.jpeg">
+         <p>Price:&#8377;180</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>SAMOSA</h3>
+        <img src="samosa.avif">
+         <p>Price:&#8377;90</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>TEA</h3>
+        <img src="teaa.webp">
+         <p>Price:&#8377;25</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>KALA JAMUN</h3>
+        <img src="kala-jamun.jpg">
+         <p>Price:&#8377;130</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>VEG PULAO</h3>
+        <img src="veg pulao.webp">
+         <p>Price:&#8377;150</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PASTA</h3>
+        <img src="pasta.jpg">
+         <p>Price:&#8377;120</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>FISH FRY</h3>
+        <img src="fish.webp">
+         <p>Price:&#8377;140</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>EGG BIRYANI</h3>
+        <img src="egg-biryani.jpg">
+         <p>Price:&#8377;110</p>
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>  
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>DRY PROTINES</h3>
+        <img src="Dry food.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>KFC</h3>
+        <img src="kfc.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>NOODLES</h3>
+        <img src="noodles.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PANEER TIKKA</h3>
+        <img src="panner .jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>BREAD TOASTER</h3>
+        <img src="bread toast.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>COCK TAIL</h3>
+        <img src="cocktail.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+      <div class="card">
+        <h3>FRUITS PLATER</h3>
+        <img src="fruits.webp">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PRAWNS</h3>
+        <img src="prawns.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PUTHAREKULU</h3>
+        <img src="putharekulu.webp">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PAV BHAJI</h3>
+        <img src="pav bhaji.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHICKEN PAKODA</h3>
+        <img src="chicken pakoda.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>  
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MAKHANA</h3>
+        <img src="makhana.webp">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+         </div>
+    <div class="card">
+        <h3>MASALA CORN</h3>
+        <img src="corn.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>AVOCODA TOAST</h3>
+        <img src="avocado.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>DOSA</h3>
+        <img src="dosa.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>COCONUT RICE</h3>
+        <img src="coconut rice.jpg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MUSHROOM PEPPER</h3>
+        <img src="MushroomPepper.webp">
+         <p>Price:&#8377;110</p>
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>  
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3> TANDOORI ROTI</h3>
+        <img src="Tandoori-roti-5.jpg">
+         <p>Price:&#8377;30</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PAROTA</h3>
+        <img src="parota.jpg">
+         <p>Price:&#8377;110</p>  
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>STRAWBERRY SALAD </h3>
+        <img src="strawberry.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>IDLI SAMBAR</h3>
+        <img src="idly.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>VADA</h3>
+        <img src="vada.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>BONDA</h3>
+        <img src="bondaa.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>STRAWBERRY SHAKE</h3>
+        <img src="milk.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHICKEN NUGGETS</h3>
+        <img src="nuggets.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>BANANA SHAKE</h3>
+        <img src="banana.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>KULFI</h3>
+        <img src="kulfi.jpeg">
+         <p>Price:&#8377;60</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>SWEET CORN</h3>
+        <img src="sweet.webp">
+         <p>Price:&#8377;80</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>SPRING ROLL</h3>
+        <img src="roll.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>PURI</h3>
+        <img src="puri.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>GARLIC BREAD</h3>
+        <img src="bread.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>DONUT</h3>
+        <img src="donut.jpeg">
+         <p>Price:&#8377;35</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHOCOLATE PASTRY</h3>
+        <img src="pastry.jpeg">
+         <p>Price:&#8377;80</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CUP CAKE</h3>
+        <img src="cup.jpeg">
+         <p>Price:&#8377;45</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>UTTAPAM</h3>
+        <img src="uttapam.jpeg">
+         <p>Price:&#8377;50</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>POHA</h3>
+        <img src="poha.jpeg">
+         <p>Price:&#8377;60</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>UPMA</h3>
+        <img src="upma.jpeg">
+         <p>Price:&#8377;100</p>
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div>  
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MIRCHI BAJJI</h3>
+        <img src="mirchi.jpeg">
+         <p>Price:&#8377;45</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>ALOO BONDA</h3>
+        <img src="aloo.jpeg">
+         <p>Price:&#8377;80</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>NACHOS</h3>
+        <img src="nachos.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>VEG-MANCHURIAN </h3>
+        <img src="vehmunch.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHICKEN-MANCHURIAN</h3>
+        <img src="chicken munch.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHEESE BALLS</h3>
+        <img src="ball.jpeg">
+         <p>Price:&#8377;110</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>OREO SHAKE</h3>
+        <img src="oreo.jpeg">
+         <p>Price:&#8377;90</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>MUFFIN</h3>
+        <img src="muffin.jpeg">
+         <p>Price:&#8377;35</p> 
+            <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+    <div class="card">
+        <h3>CHOCOLATE BAR</h3>
+        <img src="bar.jpeg">
+         <p>Price:&#8377;55</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+     <div class="card">
+        <h3>BROWNIES</h3>
+        <img src="brown.jpg">
+         <p>Price:&#8377;45</p> 
+         <div class="quantity" style="display: none;">
+            <button onclick="decrease(this)">-</button>
+            <span class="count">0</span>
+            <button onclick="increase(this)">+</button>
+        </div> 
+          <button class="cart-btn" onclick="addToCart(this)">Add To Cart</button>
+    </div>
+   </section>
+<footer>
+    <p>&copy; 2026 Break Time | Fresh Coffee & Snacks</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
